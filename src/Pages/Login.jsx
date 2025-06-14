@@ -1,10 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router';
 
 const Login = () => {
   return (
     <div>
-      i am login
+      i am log in
     </div>
   );
 };

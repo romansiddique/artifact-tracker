@@ -1,5 +1,5 @@
 import React from 'react';
-import Banner from '../components/home/banner/banner';
+import Banner from '../SharedPages/Banner';
 
 const Root = () => {
   return (

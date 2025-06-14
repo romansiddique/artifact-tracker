@@ -1,11 +1,11 @@
-import React from 'react';
+import './App.css'
 
-const App = () => {
+function App() {
+  
   return (
-    <div>
-      <h1 className='text-4xl font-bold'>i am ok </h1>
-    </div>
-  );
-};
+    <>
+    </>
+  )
+}
 
-export default App;
+export default App
