@@ -1,142 +1,211 @@
-import React from "react";
+import React, { useContext, useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router";
-import artifactsLogo from '../assets/artifact-tracker-logo.png'
-import '../Style/navbarActiveStyle.css'
+import artifactsLogo from "../assets/artifact-tracker-logo.png";
+import { AuthContex } from "../Contex/AuthContex";
+import "../Style/navbarActiveStyle.css";
 
 const Navbar = () => {
-  return (
-    <div>
-      <nav className="bg-[#5D4037] border-gray-200 dark:bg-gray-900 border">
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-          <Link
-            to={'/'}
-            className="flex items-center space-x-3 rtl:space-x-reverse"
-          >
-            <img
-              src={artifactsLogo}
-              className="h-10 w-10 rounded-full"
-              alt="Artifact Logo"
-            />
-            <span className="self-center text-2xl font-semibold whitespace-nowrap text-[#ffff] dark:text-white">
-              Artifactum 
-            </span>
-          </Link>
-          <div className="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-            <button
-              type="button"
-              className="flex text-sm bg-gray-800 rounded-full md:me-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
-              id="user-menu-button"
-              aria-expanded="false"
-              data-dropdown-toggle="user-dropdown"
-              data-dropdown-placement="bottom"
-            >
-              <span className="sr-only">Open user menu</span>
-              <img
-                className="w-8 h-8 rounded-full"
-                src="/docs/images/people/profile-picture-3.jpg"
-                alt="user photo"
-              />
-            </button>
+  const { user } = useContext(AuthContex);
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-            <div
-              className="z-50 hidden my-4 text-base list-none bg-[#5D4037] divide-y divide-gray-100 rounded-lg shadow-sm dark:bg-gray-700 dark:divide-gray-600"
-              id="user-dropdown"
-            >
-              <div className="px-4 py-3">
-                <span className="text-base text-center text-[#FFFF] block py-2 px-3  rounded-sm md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                  Bonnie Green
-                </span>
-                <span className="text-base text-center text-[#FFFF] block py-2 px-3  rounded-sm  md:p-0 dark:text-white  dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
-                  name@flowbite.com
-                </span>
-              </div>
-              <ul className="py-2" aria-labelledby="user-menu-button">
-                <li>
-                  <NavLink to={'/my-artifacts'}
-                    className="ml-3 my-1 text-base text-[#FFFF] block py-2 px-3  rounded-sm   md:hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700"
-                  >
-                    My Artifacts
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to={'/liked-artifacts'}
-                    className="ml-3 my-1 text-base text-[#FFFF] block py-2 px-3  rounded-sm   md:hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700"
-                  >
-                    Liked Artifacts
-                  </NavLink>
-                </li>
-                <li>
-                  <a
-                    className="ml-3 my-1 text-base text-[#FFFF] block py-2 px-3  rounded-sm  md:hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700"
-                  >
-                    Log Out
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <button
-              data-collapse-toggle="navbar-user"
-              type="button"
-              className="bg-[#5D4037] inline-flex items-center p-2 w-10 h-10 justify-center text-base text-[#FFFF] rounded-lg md:hidden md:hover:text-[#C0A060] focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-              aria-controls="navbar-user"
-              aria-expanded="false"
-            >
-              <span className="sr-only">Open main menu</span>
-              <svg
-                className="w-5 h-5"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 17 14"
+  // Toggle user dropdown menu
+  const toggleDropdown = () => setDropdownOpen((prev) => !prev);
+
+  // Close dropdown if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Toggle mobile menu visibility
+  const toggleMobileMenu = () => {
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (mobileMenu) {
+      mobileMenu.classList.toggle("hidden");
+    }
+  };
+
+  return (
+    <nav className="bg-[#5D4037] border-b border-gray-300 text-white">
+      <div className="max-w-screen-xl mx-auto px-4 py-3 flex justify-between items-center">
+        <Link
+          to="/"
+          className="flex items-center space-x-3 rtl:space-x-reverse"
+        >
+          <img
+            src={artifactsLogo}
+            className="h-10 w-10 rounded-full"
+            alt="Artifact Logo"
+          />
+          <span className="text-2xl font-semibold whitespace-nowrap text-[#ffff]">
+            Artifactum
+          </span>
+        </Link>
+        <span className="hidden md:inline text-base italic text-[#FFD700] drop-shadow-sm">
+          Unearth. Discover. Remember.
+        </span>
+        <div className="flex items-center space-x-4 rtl:space-x-reverse">
+          {/* User dropdown */}
+          {user ? (
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={toggleDropdown}
+                aria-expanded={isDropdownOpen}
+                aria-haspopup="true"
+                className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-[#C0A060] ring-opacity-50 cursor-pointer"
               >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M1 1h15M1 7h15M1 13h15"
+                <span className="sr-only">Open user menu</span>
+                <img
+                  className="w-8 h-8 rounded-full"
+                  src={user.photoURL}
+                  alt="user avatar"
                 />
-              </svg>
-            </button>
-          </div>
-          <div
-            className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
-            id="navbar-user"
+              </button>
+
+              {isDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-56 bg-[#5D4037] rounded-lg shadow-lg z-50 ring-1 ring-black ring-opacity-5">
+                  <div className="px-4 py-3 border-b border-gray-600">
+                    <p className="text-base font-semibold text-[#FFFF] truncate">
+                      {user.displayName}
+                    </p>
+                    <p className="text-sm text-[#FFFF] truncate opacity-80">
+                      {user.email}
+                    </p>
+                  </div>
+                  <ul>
+                    <li>
+                      <NavLink
+                        to="/my-artifacts"
+                        className="block px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
+                        onClick={() => setDropdownOpen(false)}
+                      >
+                        My Artifacts
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        to="/liked-artifacts"
+                        className="block px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
+                        onClick={() => setDropdownOpen(false)}
+                      >
+                        Liked Artifacts
+                      </NavLink>
+                    </li>
+                    <li>
+                      <button
+                        className="w-full text-left px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
+                        onClick={() => {
+                          setDropdownOpen(false);
+                          // Add your logout logic here
+                        }}
+                      >
+                        Log Out
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </div>
+          ) : (
+            // Login/Register buttons
+            <div className="bg-[#FFF3E0] px-3 py-2 rounded-full hidden md:flex space-x-4 rtl:space-x-reverse">
+              <NavLink
+                to="/login"
+                className="text-[#5D4037] font-bold hover:text-[#e98e72]"
+              >
+                Log in
+              </NavLink>
+              <span className="text-[#5D4037] font-bold">/</span>
+              <NavLink
+                to="/register"
+                className="text-[#5D4037] font-bold hover:text-[#e98e72]"
+              >
+                Register
+              </NavLink>
+            </div>
+          )}
+
+          {/* Mobile menu toggle button */}
+          <button
+            onClick={toggleMobileMenu}
+            aria-label="Toggle mobile menu"
+            className="md:hidden text-[#FFFF]"
           >
-            <ul className=" flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 bg-[#5D4037] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
-              <li>
-                <NavLink to={'/'}
-                  className="text-base text-[#FFFF] block py-2 px-3  rounded-sm  hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700 font-medium"
-                >
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={'/all-artifacts'}
-                  className="text-base text-[#FFFF] block py-2 px-3  rounded-sm  hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700 font-medium"
-                >
-                  All Artifacts
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={'/add-artifacts'}
-                  className="text-base text-[#FFFF] block py-2 px-3  rounded-sm   hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700 font-medium"
-                >
-                  Add Artifacts
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={'/about-us'}
-                  className="text-base text-[#FFFF] block py-2 px-3  rounded-sm  hover:text-[#C0A060] md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700 font-medium"
-                >
-                  About Us
-                </NavLink>
-              </li>
-            </ul>
-          </div>
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
         </div>
-      </nav>
-    </div>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className="hidden md:flex flex-col md:flex-row md:justify-center md:space-x-8 py-3 bg-[#5D4037] text-white"
+      >
+        <NavLink
+          to="/"
+          className="px-3 py-2 rounded hover:text-[#C0A060] font-medium"
+        >
+          Home
+        </NavLink>
+        <NavLink
+          to="/all-artifacts"
+          className="px-3 py-2 rounded hover:text-[#C0A060] font-medium"
+        >
+          All Artifacts
+        </NavLink>
+        <NavLink
+          to="/add-artifacts"
+          className="px-3 py-2 rounded hover:text-[#C0A060] font-medium"
+        >
+          Add Artifacts
+        </NavLink>
+        <NavLink
+          to="/about-us"
+          className="px-3 py-2 rounded hover:text-[#C0A060] font-medium"
+        >
+          About Us
+        </NavLink>
+
+        {/* Show login/register on mobile only if no user */}
+        {!user && (
+          <div className="md:hidden flex justify-center space-x-3 mt-2">
+            <NavLink
+              to="/login"
+              className="text-white font-bold hover:text-[#e98e72]"
+            >
+              Log in
+            </NavLink>
+            <span className="text-white font-bold">/</span>
+            <NavLink
+              to="/register"
+              className="text-white font-bold hover:text-[#e98e72]"
+            >
+              Register
+            </NavLink>
+          </div>
+        )}
+      </div>
+    </nav>
   );
 };
 
