@@ -1,7 +1,7 @@
 import { Button } from "flowbite-react";
 import React, { useContext, useEffect } from "react";
 import { AuthContex } from "../Contex/AuthContex";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
 const Register = () => {
@@ -71,6 +71,7 @@ const Register = () => {
               type="text"
               name="name"
               id="name"
+              required
               className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 text-base focus:ring-[#5D4037] focus:border-[#5D4037] dark:bg-gray-700 dark:text-white"
               placeholder="example: johnson randa"
             />
@@ -84,6 +85,7 @@ const Register = () => {
               type="email"
               name="email"
               id="email"
+              required
               className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 text-base focus:ring-[#5D4037] focus:border-[#5D4037] dark:bg-gray-700 dark:text-white"
               placeholder="example@mail.com"
             />
@@ -97,6 +99,7 @@ const Register = () => {
               type="text"
               name="photoUrl"
               id="photoUrl"
+              required
               className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 text-base focus:ring-[#5D4037] focus:border-[#5D4037] dark:bg-gray-700 dark:text-white"
               placeholder="example: https://i.ibb.co/xyz.jpg"
             />
@@ -110,6 +113,7 @@ const Register = () => {
               type="password"
               name="password"
               id="password"
+              required
               className="w-full border border-gray-300 rounded-lg p-2.5 text-gray-900 text-base focus:ring-[#5D4037] focus:border-[#5D4037] dark:bg-gray-700 dark:text-white"
               placeholder="example: 12aB!?"
             />
@@ -117,7 +121,7 @@ const Register = () => {
 
           <Button
             type="submit"
-            className="w-full bg-[#5D4037] text-lg hover:bg-[#4E342E] hover:text-[#FFD54F] transition-all"
+            className="cursor-pointer w-full bg-[#5D4037] text-lg hover:bg-[#4E342E] hover:text-[#FFD54F] transition-all"
           >
             Register
           </Button>
@@ -128,7 +132,7 @@ const Register = () => {
           <button
             onClick={handleGoogleLogin}
             type="button"
-            className="w-full flex items-center justify-center gap-2 text-white bg-[#4285F4] hover:bg-[#3367D6] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-lg px-5 py-2.5 dark:focus:ring-blue-800 transition-all"
+            className="cursor-pointer w-full flex items-center justify-center gap-2 text-white bg-[#4285F4] hover:bg-[#3367D6] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-lg px-5 py-2.5 dark:focus:ring-blue-800 transition-all"
           >
             <svg
               className="w-5 h-5"
@@ -143,9 +147,11 @@ const Register = () => {
                 clipRule="evenodd"
               />
             </svg>
-            Sign in with Google
+            Log in with Google
           </button>
         </div>
+
+        <h1 className="mt-2">Already have an account! <span className="underline text-[#4285F4]"><Link to={'/login'}>login</Link></span></h1>
       </div>
     </div>
   );

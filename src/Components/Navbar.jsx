@@ -120,7 +120,7 @@ const Navbar = () => {
                     </li>
                     <li>
                       <button
-                        className="w-full text-left px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
+                        className="cursor-pointer w-full text-left px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
                         onClick={() => {
                           setDropdownOpen(false);
                           handleLogOut()
