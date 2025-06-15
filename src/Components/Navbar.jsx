@@ -3,9 +3,11 @@ import { Link, NavLink } from "react-router";
 import artifactsLogo from "../assets/artifact-tracker-logo.png";
 import { AuthContex } from "../Contex/AuthContex";
 import "../Style/navbarActiveStyle.css";
+import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
-  const { user } = useContext(AuthContex);
+  const { user, logOut } = useContext(AuthContex);
   const [isDropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -30,6 +32,25 @@ const Navbar = () => {
       mobileMenu.classList.toggle("hidden");
     }
   };
+
+
+  // handle log out
+    const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Log out successful",
+                    showConfirmButton: false,
+                    timer: 1500
+                  });
+      })
+      .catch((error) => {
+        toast.error(error)
+      });
+  };
+
 
   return (
     <nav className="bg-[#5D4037] border-b border-gray-300 text-white">
@@ -102,7 +123,7 @@ const Navbar = () => {
                         className="w-full text-left px-4 py-2 text-sm text-[#FFFF] hover:bg-[#6D4C41]"
                         onClick={() => {
                           setDropdownOpen(false);
-                          // Add your logout logic here
+                          handleLogOut()
                         }}
                       >
                         Log Out
