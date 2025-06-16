@@ -8,7 +8,7 @@ const MainLayout = () => {
   return (
     <div>
       <Navbar></Navbar>
-      <div className='bg-[#f1efece5]'>
+      <div className='bg-[#f1efece5] md:p-5'>
         <Outlet></Outlet>
       </div>
       <Footer></Footer>

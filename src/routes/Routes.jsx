@@ -10,6 +10,7 @@ import LikedArtifacts from "../Pages/LikedArtifacts";
 import AddArtifacts from "../Pages/AddArtifacts";
 import PrivateRoute from "./ProvateRoute";
 import Loading from "../Components/Loading";
+import ArtifactDetails from "../Pages/ArtifactDetails";
 
 export const router = createBrowserRouter([
   {
@@ -50,6 +51,12 @@ export const router = createBrowserRouter([
         path: 'liked-artifacts',
         Component: LikedArtifacts
       },
+      {
+        path: 'artifact-details/:id',
+        loader: ({ params }) => fetch(`http://localhost:3000/artifact-details/${params.id}`),
+        hydrateFallbackElement: <Loading></Loading>,
+        element: <PrivateRoute><ArtifactDetails></ArtifactDetails></PrivateRoute>
+      }
     ]
   }
 ])

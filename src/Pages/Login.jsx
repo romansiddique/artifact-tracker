@@ -34,7 +34,6 @@ const Login = () => {
       .then(() => {
         navigate(`${goLocation.state ? goLocation.state : '/'}`)
         toast.success("Login successful with Google");
-        navigate("/");
       })
       .catch((error) => {
         toast.error(error.message);

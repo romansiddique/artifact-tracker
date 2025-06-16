@@ -24,22 +24,22 @@ const AddArtifact = () => {
       discoveredAt: form.discoveredAt.value,
       discoveredBy: form.discoveredBy.value,
       location: form.location.value,
-      addedByName: user?.displayName || "Anonymous",
-      addedByEmail: user?.email || "No email",
+      addedByName: user?.displayName,
+      addedByEmail: user?.email,
     };
 
     // implement axios
     axios.post('http://localhost:3000/add-artifacts', artifact)
       .then(res => {
         if (res.data.insertedId) {
-          toast.success('data add successfully')
+          toast.success('artifact add successfully')
         }
       })
       .catch(err => {
         toast.error(err.message || 'something went wrong')
       })
 
-    console.log("Artifact Added:", artifact);
+    // console.log("Artifact Added:", artifact);
     form.reset();
   };
 
