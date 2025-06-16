@@ -1,5 +1,7 @@
 import React, { useContext, useEffect } from "react";
 import { AuthContex } from "../Contex/AuthContex";
+import axios from "axios";
+import { toast } from "react-toastify";
 
 const AddArtifact = () => {
   const { user } = useContext(AuthContex);
@@ -25,6 +27,17 @@ const AddArtifact = () => {
       addedByName: user?.displayName || "Anonymous",
       addedByEmail: user?.email || "No email",
     };
+
+    // implement axios
+    axios.post('http://localhost:3000/add-artifacts', artifact)
+      .then(res => {
+        if (res.data.insertedId) {
+          toast.success('data add successfully')
+        }
+      })
+      .catch(err => {
+        toast.error(err.message)
+      })
 
     console.log("Artifact Added:", artifact);
     form.reset();
@@ -99,7 +112,7 @@ const AddArtifact = () => {
           </div>
 
           <div className="text-center">
-            <button type="submit" className="w-full bg-[#5D4037] hover:bg-[#4E342E] text-white text-lg py-2.5 rounded-lg hover:text-[#FFD54F] transition-all">
+            <button type="submit" className="cursor-pointer w-full bg-[#5D4037] hover:bg-[#4E342E] text-white text-lg py-2.5 rounded-lg hover:text-[#FFD54F] transition-all">
               Add Artifact
             </button>
           </div>
