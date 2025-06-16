@@ -84,7 +84,7 @@ const Navbar = () => {
                 <span className="sr-only">Open user menu</span>
                 <img
                   className="w-8 h-8 rounded-full"
-                  src={user.photoURL}
+                  src={user?.photoURL}
                   alt="user avatar"
                 />
               </button>
@@ -93,10 +93,10 @@ const Navbar = () => {
                 <div className="absolute right-0 mt-2 w-56 bg-[#5D4037] rounded-lg shadow-lg z-50 ring-1 ring-black ring-opacity-5">
                   <div className="px-4 py-3 border-b border-gray-600">
                     <p className="text-base font-semibold text-[#FFFF] truncate">
-                      {user.displayName}
+                      {user?.displayName}
                     </p>
                     <p className="text-sm text-[#FFFF] truncate opacity-80">
-                      {user.email}
+                      {user?.email}
                     </p>
                   </div>
                   <ul>

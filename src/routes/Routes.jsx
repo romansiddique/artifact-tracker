@@ -9,6 +9,7 @@ import MyArtifacts from "../Pages/MyArtifacts";
 import LikedArtifacts from "../Pages/LikedArtifacts";
 import AddArtifacts from "../Pages/AddArtifacts";
 import PrivateRoute from "./ProvateRoute";
+import Loading from "../Components/Loading";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,8 @@ export const router = createBrowserRouter([
       },
       {
         path: 'all-artifacts',
+        loader: () => fetch('http://localhost:3000/add-artifacts'),
+        hydrateFallbackElement: <Loading></Loading>,
         Component: AllArtifacts
       },
       {
