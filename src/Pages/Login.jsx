@@ -1,7 +1,7 @@
 import { Button } from "flowbite-react";
 import React, { useContext, useEffect } from "react";
 import { AuthContex } from "../Contex/AuthContex";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
 const Login = () => {
@@ -11,6 +11,7 @@ const Login = () => {
 
   const navigate = useNavigate();
   const { logIn, googleSignIn } = useContext(AuthContex);
+  const goLocation = useLocation()
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
@@ -20,8 +21,8 @@ const Login = () => {
 
     logIn(email, password)
       .then(() => {
+        navigate(`${goLocation.state ? goLocation.state : '/'}`)
         toast.success("Login successful");
-        navigate("/");
       })
       .catch((error) => {
         toast.error(error.message);
@@ -31,6 +32,7 @@ const Login = () => {
   const handleGoogleLogin = () => {
     googleSignIn()
       .then(() => {
+        navigate(`${goLocation.state ? goLocation.state : '/'}`)
         toast.success("Login successful with Google");
         navigate("/");
       })

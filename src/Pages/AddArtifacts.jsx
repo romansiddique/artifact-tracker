@@ -36,7 +36,7 @@ const AddArtifact = () => {
         }
       })
       .catch(err => {
-        toast.error(err.message)
+        toast.error(err.message || 'something went wrong')
       })
 
     console.log("Artifact Added:", artifact);
