@@ -17,7 +17,6 @@ const MyArtifacts = () => {
 
   useEffect(() => {
     if (user?.email) {
-      setLoader(true);
       axios
         .get(`http://localhost:3000/my-artifacts/${user.email}`)
         .then((res) => {

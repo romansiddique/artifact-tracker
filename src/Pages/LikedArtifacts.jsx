@@ -16,7 +16,6 @@ const LikedArtifacts = () => {
 
   useEffect(() => {
     if (user?.email) {
-      setLoader(true);
       axios
         .get(`http://localhost:3000/liked-artifacts/${user.email}`)
         .then((res) => {
