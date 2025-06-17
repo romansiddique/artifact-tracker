@@ -4,6 +4,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import Loading from "../Components/Loading";
 import Swal from "sweetalert2";
+import { Link } from "react-router";
 
 const MyArtifacts = () => {
   const [loader, setLoader] = useState(true);
@@ -37,7 +38,7 @@ const MyArtifacts = () => {
       title: "Are you sure?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
+      confirmButtonColor: "#5d4037",
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
@@ -55,7 +56,7 @@ const MyArtifacts = () => {
               setMyArtifacts(remainingTasks);
               Swal.fire({
                 title: "Deleted!",
-                text: "Your file has been deleted.",
+                text: "Your artifact has been deleted.",
                 icon: "success",
               });
             }
@@ -80,12 +81,12 @@ const MyArtifacts = () => {
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead className="bg-[#5d4037] text-white">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Image</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Name</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Type</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Discovered At</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Location</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Action</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Image</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Name</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Type</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Discovered At</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Location</th>
+                <th className="px-6 py-3 text-left text-base font-semibold">Action</th>
               </tr>
             </thead>
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-300 dark:divide-gray-700">
@@ -102,15 +103,15 @@ const MyArtifacts = () => {
                   <td className="px-6 py-4 text-gray-700 dark:text-gray-300">{artifact.type}</td>
                   <td className="px-6 py-4 text-gray-700 dark:text-gray-300">{artifact.discoveredAt}</td>
                   <td className="px-6 py-4 text-gray-700 dark:text-gray-300">{artifact.location}</td>
-                  <td className="px-6 py-4 space-x-2">
-                    <button
-                      className="cursor-pointer bg-[#5d4037e2] hover:bg-[#5d4037] px-4 py-1 rounded-md text-white text-sm font-semibold"
+                  <td className="px-6 py-4 space-x-2 flex flex-col justify-center items-center w-full">
+                    <Link to={`/my-artifact-update/${artifact._id}`}
+                      className="cursor-pointer bg-[#5d4037e2] hover:bg-[#5d4037] px-4 py-1 rounded-md text-white text-base font-semibold mb-2 w-full text-center"
                     >
                       Update
-                    </button>
+                    </Link>
                     <button
                       onClick={() => handleDelete(artifact._id)}
-                      className="cursor-pointer px-4 py-1 rounded-md bg-red-600 hover:bg-red-700 text-white text-sm font-semibold"
+                      className="cursor-pointer px-4 py-1 rounded-md bg-red-600 hover:bg-red-700 text-white text-base font-semibold w-full text-center"
                     >
                       Delete
                     </button>

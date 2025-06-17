@@ -11,6 +11,7 @@ import AddArtifacts from "../Pages/AddArtifacts";
 import PrivateRoute from "./ProvateRoute";
 import Loading from "../Components/Loading";
 import ArtifactDetails from "../Pages/ArtifactDetails";
+import MyArtifactUpdate from "../Pages/MyArtifactUpdate";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +57,12 @@ export const router = createBrowserRouter([
         loader: ({ params }) => fetch(`http://localhost:3000/artifact-details/${params.id}`),
         hydrateFallbackElement: <Loading></Loading>,
         element: <PrivateRoute><ArtifactDetails></ArtifactDetails></PrivateRoute>
+      },
+      {
+        path: 'my-artifact-update/:id',
+        loader: ({ params }) => fetch(`http://localhost:3000/my-artifact-update/${params.id}`),
+        hydrateFallbackElement:<Loading></Loading>,
+        element: <PrivateRoute><MyArtifactUpdate></MyArtifactUpdate></PrivateRoute>
       }
     ]
   }
