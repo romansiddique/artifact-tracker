@@ -6,7 +6,7 @@ import Loading from '../Components/Loading';
 const PrivateRoute = ({children}) => {
   const { user, loading } = use(AuthContex)
   const goLocation = useLocation();
-  console.log(goLocation);
+  // console.log(goLocation);
 
   if (loading) {
     return <Loading></Loading>

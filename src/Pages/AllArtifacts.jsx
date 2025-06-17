@@ -1,34 +1,34 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { AuthContex } from "../Contex/AuthContex";
 import Loading from "../Components/Loading";
+import { AuthContex } from "../Contex/AuthContex";
 
 const AllArtifacts = () => {
-  const [search, setSearch] = useState("")
-  const [allArtifactsData, setAllArtifactsData] = useState([])
-  const [loader, setLoader] = useState(true)
+  const [search, setSearch] = useState("");
+  const [allArtifactsData, setAllArtifactsData] = useState([]);
+  const [loader, setLoader] = useState(true);
 
-  console.log(search);
-  
+  // console.log(search);
+
   useEffect(() => {
     document.title = "All Artifacts";
   }, []);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/add-artifacts?searchParams=${search}`)
-      .then(res => res.json())
-      .then(data => {
-        setLoader(false)
-        setAllArtifactsData(data)
-      })
-  }, [search])
+    fetch(
+      `https://artifacts-tracker-server-six.vercel.app/add-artifacts?searchParams=${search}`
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        setLoader(false);
+        setAllArtifactsData(data);
+      });
+  }, [search]);
 
   const { user } = useContext(AuthContex);
 
   if (loader) {
-    return (
-      <Loading></Loading>
-    )
+    return <Loading></Loading>;
   }
   return (
     <div className="px-4 py-8 max-w-7xl mx-auto">
@@ -98,7 +98,9 @@ const AllArtifacts = () => {
                     {artifact.type}
                   </p>
                   <p>
-                    <span className="font-medium text-[#6D4C41]">Location:</span>{" "}
+                    <span className="font-medium text-[#6D4C41]">
+                      Location:
+                    </span>{" "}
                     {artifact.location}
                   </p>
                 </div>

@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
 import { FaHeart } from "react-icons/fa";
+import { Link } from "react-router";
 
 const FeaturedArtifact = () => {
   const [featuredArtifacts, setFeaturedArtifacts] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/top-liked-artifact")
+    fetch("https://artifacts-tracker-server-six.vercel.app/top-liked-artifact")
       .then((res) => res.json())
       .then((data) => setFeaturedArtifacts(data));
   }, []);
@@ -42,7 +42,8 @@ const FeaturedArtifact = () => {
 
               <div className="flex items-center justify-between mt-4">
                 <p className="flex items-center gap-1 text-[#D84315] font-semibold text-lg">
-                  <FaHeart className="text-red-600" /> {artifact.likeCount} Likes
+                  <FaHeart className="text-red-600" /> {artifact.likeCount}{" "}
+                  Likes
                 </p>
 
                 <Link

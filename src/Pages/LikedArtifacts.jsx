@@ -1,14 +1,13 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { AuthContex } from '../Contex/AuthContex';
-import axios from 'axios';
-import { toast } from 'react-toastify';
-import Loading from '../Components/Loading';
+import axios from "axios";
+import { useContext, useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import Loading from "../Components/Loading";
+import { AuthContex } from "../Contex/AuthContex";
 
 const LikedArtifacts = () => {
-
   useEffect(() => {
-    document.title = 'Liked Artifacts'
-  },[])
+    document.title = "Liked Artifacts";
+  }, []);
 
   const [likedArtifacts, setLikedArtifacts] = useState([]);
   const [loader, setLoader] = useState(true);
@@ -17,7 +16,9 @@ const LikedArtifacts = () => {
   useEffect(() => {
     if (user?.email) {
       axios
-        .get(`http://localhost:3000/liked-artifacts/${user.email}`)
+        .get(
+          `https://artifacts-tracker-server-six.vercel.app/liked-artifacts/${user.email}`
+        )
         .then((res) => {
           setLikedArtifacts(res.data);
           setLoader(false);
@@ -61,7 +62,7 @@ const LikedArtifacts = () => {
                   {likedArtifact.name}
                 </h2>
                 <p className="text-base italic text-gray-500 dark:text-gray-400">
-                  Discovered in {likedArtifact.discoveredAt} by{' '}
+                  Discovered in {likedArtifact.discoveredAt} by{" "}
                   {likedArtifact.discoveredBy}
                 </p>
                 <p className="text-lg font-medium text-[#6D4C41] dark:text-gray-300">

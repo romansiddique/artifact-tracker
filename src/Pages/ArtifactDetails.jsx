@@ -1,35 +1,43 @@
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
 import { AuthContex } from "../Contex/AuthContex";
 const ArtifactDetails = () => {
   const artifact = useLoaderData();
-  console.log("Artifact Details:", artifact);
+  // console.log("Artifact Details:", artifact);
   const [likeCount, setLikeCount] = useState(0);
   const [liked, setLiked] = useState(false);
-  const {user} = useContext(AuthContex)
+  const { user } = useContext(AuthContex);
 
   useEffect(() => {
     if (artifact._id) {
-      axios.get(`http://localhost:3000/like-count/${artifact._id}`)
-        .then(res => setLikeCount(res.data.count))
-      
-      axios.get(`http://localhost:3000/like-check/${artifact._id}/${user?.email}`)
-        .then(res => setLiked(res.data.liked))
+      axios
+        .get(
+          `https://artifacts-tracker-server-six.vercel.app/like-count/${artifact._id}`
+        )
+        .then((res) => setLikeCount(res.data.count));
+
+      axios
+        .get(
+          `https://artifacts-tracker-server-six.vercel.app/like-check/${artifact._id}/${user?.email}`
+        )
+        .then((res) => setLiked(res.data.liked));
     }
   }, [artifact._id, user]);
 
-
   const handleLikeDislike = () => {
-    console.log("i am from like");
+    // console.log("i am from like");
     const dataForLikeCollection = {
       artifactId: artifact._id,
       likedBy: user.email,
     };
-    console.log(dataForLikeCollection);
+    // console.log(dataForLikeCollection);
 
     axios
-      .post("http://localhost:3000/like-disLike", dataForLikeCollection)
+      .post(
+        "https://artifacts-tracker-server-six.vercel.app/like-disLike",
+        dataForLikeCollection
+      )
       .then((res) => {
         if (res.data.liked) {
           setLiked(true);
