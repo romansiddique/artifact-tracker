@@ -1,13 +1,14 @@
 import React from "react";
-import carousel1 from "../assets/carousel1.jpg";
-import carousel2 from "../assets/carousel2.jpg";
-import carousel3 from "../assets/carousel3.jpg";
-import carousel4 from "../assets/carouser4.jpg";
+import { Carousel } from "flowbite";
+import carousel1 from "/carousel1.jpg";
+import carousel2 from "/carousel2.jpg";
+import carousel3 from "/carousel3.jpg";
+import carousel4 from "/carousel4.jpg";
 
 const Banner = () => {
   return (
     <div id="default-carousel" className="relative w-full" data-carousel="slide">
-      {/* Slides */}
+      {/* Carousel slides */}
       <div className="relative h-56 overflow-hidden md:h-[450px]">
         {/* Slide 1 */}
         <div className="hidden duration-700 ease-in-out" data-carousel-item="active">

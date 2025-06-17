@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Banner from '../SharedPages/Banner';
+import FeaturedArtifact from '../SharedPages/FeaturedArtifact';
 
 const Root = () => {
   useEffect(() => {
@@ -8,6 +9,7 @@ const Root = () => {
   return (
     <div>
       <Banner></Banner>
+      <FeaturedArtifact></FeaturedArtifact>
     </div>
   );
 };
