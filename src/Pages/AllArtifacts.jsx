@@ -10,7 +10,6 @@ const AllArtifacts = () => {
   const allArtifactsData = useLoaderData();
   const { user } = useContext(AuthContex);
   console.log(user?.email);
-
   return (
     <div className="px-4 py-8 max-w-7xl mx-auto">
       <h1 className="mb-10 text-4xl font-bold text-center text-[#4E342E]">
@@ -18,6 +17,7 @@ const AllArtifacts = () => {
       </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
         {allArtifactsData.map((artifact) => (
           <div
             key={artifact._id}
