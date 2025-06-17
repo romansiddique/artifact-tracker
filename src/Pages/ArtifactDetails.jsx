@@ -88,14 +88,14 @@ const ArtifactDetails = () => {
               onClick={handleLikeDislike}
               className="bg-[#5d4037] text-lg text-white px-3 py-2 w-full rounded-full cursor-pointer hover:bg-[#47312a] transition-all"
             >
-              Dislike
+              Dislike 👎
             </button>
           ) : (
             <button
               onClick={handleLikeDislike}
               className="bg-[#5d4037] text-lg text-white px-3 py-2 w-full rounded-full cursor-pointer hover:bg-[#47312a] transition-all"
             >
-              Liked
+              Liked 👍
             </button>
           )}
         </div>

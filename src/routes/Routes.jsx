@@ -45,11 +45,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'my-artifacts',
-        Component: MyArtifacts
+        element: <PrivateRoute><MyArtifacts></MyArtifacts></PrivateRoute>
       },
       {
         path: 'liked-artifacts',
-        Component: LikedArtifacts
+        element: <PrivateRoute><LikedArtifacts></LikedArtifacts></PrivateRoute>
       },
       {
         path: 'artifact-details/:id',

@@ -5,6 +5,11 @@ import { toast } from 'react-toastify';
 import Loading from '../Components/Loading';
 
 const LikedArtifacts = () => {
+
+  useEffect(() => {
+    document.title = 'Liked Artifacts'
+  },[])
+
   const [likedArtifacts, setLikedArtifacts] = useState([]);
   const [loader, setLoader] = useState(true);
   const { user } = useContext(AuthContex);
